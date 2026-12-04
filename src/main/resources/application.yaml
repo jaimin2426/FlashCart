@@ -1,0 +1,34 @@
+
+spring:
+  application:
+    name: FlashCart
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/flashcart
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 60000
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 86400000
+
+logging:
+  level:
+    org:
+      hibernate:
+        SQL: WARN
